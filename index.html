@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АСУ ТП, АСУЭ и АСКУЭ под ключ — ИП Петров Андрей Олегович | Проектирование, ПО, ПНР</title>
+    <meta name="description" content="Комплексная разработка систем АСУ ТП и АСУЭ: от ОТР, ПД и РД до разработки ПО ПЛК/SCADA и пусконаладочных работ. Работа напрямую без посредников.">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-darker: #090d16;
+            --bg-light: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --text-light: #f1f5f9;
+            --accent: #ea580c;
+            --accent-hover: #c2410c;
+            --blue-tech: #0284c7;
+            --border-color: #e2e8f0;
+            --border-dark: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header / Navigation */
+        header {
+            background-color: var(--bg-darker);
+            color: var(--text-light);
+            border-bottom: 1px solid var(--border-dark);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-title {
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+            text-transform: uppercase;
+        }
+
+        .brand-title span {
+            color: var(--accent);
+        }
+
+        .brand-sub {
+            font-size: 0.78rem;
+            color: #94a3b8;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+        }
+
+        .header-contacts {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .header-phone {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.98rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-sm {
+            padding: 9px 16px;
+            font-size: 0.85rem;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid #475569;
+            color: #ffffff;
+        }
+
+        .btn-outline:hover {
+            border-color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--bg-darker) 0%, #172554 100%);
+            color: #ffffff;
+            padding: 80px 0 90px;
+            position: relative;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(234, 88, 12, 0.18);
+            border: 1px solid rgba(234, 88, 12, 0.5);
+            color: #fdba74;
+            padding: 5px 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border-radius: 3px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.55rem;
+            line-height: 1.2;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p.lead {
+            font-size: 1.12rem;
+            color: #cbd5e1;
+            margin-bottom: 32px;
+            max-width: 640px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .hero-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding-top: 28px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .metric-item strong {
+            display: block;
+            font-size: 1.15rem;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .metric-item span {
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        .hero-card {
+            background-color: rgba(15, 23, 42, 0.85);
+            border: 1px solid #334155;
+            padding: 28px;
+            border-radius: 6px;
+        }
+
+        .hero-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            color: #ffffff;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 12px;
+        }
+
+        .spec-list {
+            list-style: none;
+        }
+
+        .spec-list li {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            margin-bottom: 12px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .spec-list li::before {
+            content: "▪";
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+            font-size: 1.1rem;
+            line-height: 1.3;
+        }
+
+        /* Sections General */
+        section {
+            padding: 76px 0;
+        }
+
+        .section-header {
+            margin-bottom: 48px;
+        }
+
+        .section-tag {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            color: var(--bg-dark);
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 720px;
+            font-size: 1.05rem;
+        }
+
+        /* Services & Stages */
+        .stages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 28px;
+            transition: box-shadow 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            border-color: #94a3b8;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+        }
+
+        .stage-num {
+            display: inline-block;
+            font-family: monospace;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--blue-tech);
+            background: #e0f2fe;
+            padding: 3px 8px;
+            border-radius: 3px;
+            margin-bottom: 14px;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: var(--bg-dark);
+        }
+
+        .card p {
+            font-size: 0.94rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .tag-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tech-tag {
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+
+        /* Industries & Stack */
+        .dark-section {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+        }
+
+        .dark-section .section-header h2 {
+            color: #ffffff;
+        }
+
+        .dark-section .section-header p {
+            color: #94a3b8;
+        }
+
+        .stack-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        .stack-box {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            padding: 32px;
+            border-radius: 6px;
+        }
+
+        .stack-box h3 {
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .vendor-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .vendor-item {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            padding: 12px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .vendor-item span {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            font-weight: 400;
+        }
+
+        .partner-highlight {
+            margin-top: 20px;
+            padding: 14px 16px;
+            background: rgba(2, 132, 199, 0.15);
+            border-left: 3px solid var(--blue-tech);
+            font-size: 0.9rem;
+            color: #bae6fd;
+        }
+
+        /* Advantages & About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .adv-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .adv-item {
+            background: #ffffff;
+            border-left: 4px solid var(--accent);
+            padding: 20px 24px;
+            border-top: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            border-radius: 0 6px 6px 0;
+        }
+
+        .adv-item h4 {
+            font-size: 1.08rem;
+            margin-bottom: 6px;
+            color: var(--bg-dark);
+        }
+
+        .adv-item p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .profile-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 32px;
+        }
+
+        .profile-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .profile-role {
+            color: var(--blue-tech);
+            font-weight: 600;
+            font-size: 0.92rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .profile-card p {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            margin-bottom: 16px;
+        }
+
+        .requisites {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .requisites div {
+            margin-bottom: 6px;
+        }
+
+        /* Experience / Cases */
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .case-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .case-sector {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .case-card h4 {
+            font-size: 1.08rem;
+            margin-bottom: 12px;
+            color: var(--bg-dark);
+        }
+
+        .case-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .case-note {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        /* Contact & Form Section */
+        .contact-section {
+            background-color: #e2e8f0;
+            border-top: 1px solid #cbd5e1;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 48px;
+            background: #ffffff;
+            padding: 48px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 15px 30px -10px rgba(15, 23, 42, 0.08);
+        }
+
+        .contact-info h2 {
+            font-size: 1.85rem;
+            margin-bottom: 16px;
+            color: var(--bg-dark);
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            font-size: 0.98rem;
+        }
+
+        .contact-methods {
+            display: grid;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .contact-row {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-row span {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .contact-row a, .contact-row strong {
+            font-size: 1.1rem;
+            color: var(--bg-dark);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .contact-row a:hover {
+            color: var(--accent);
+        }
+
+        .messengers {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .msg-btn {
+            padding: 10px 18px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #ffffff;
+        }
+
+        .msg-tg { background-color: #0088cc; }
+        .msg-tg:hover { background-color: #0077b5; }
+        .msg-wa { background-color: #16a34a; }
+        .msg-wa:hover { background-color: #15803d; }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--bg-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--blue-tech);
+        }
+
+        textarea.form-control {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-hint {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-darker);
+            color: #94a3b8;
+            padding: 40px 0;
+            font-size: 0.88rem;
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        /* Responsive */
+        @media (max-width: 960px) {
+            nav { display: none; }
+            .hero-grid, .stack-layout, .about-grid, .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .stages-grid, .cases-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero h1 { font-size: 2rem; }
+        }
+
+        @media (max-width: 640px) {
+            .stages-grid, .cases-grid, .vendor-grid, .form-row, .hero-metrics {
+                grid-template-columns: 1fr;
+            }
+            .contact-wrapper {
+                padding: 28px 20px;
+            }
+            .header-phone {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <header>
+        <div class="container nav-wrapper">
+            <div class="brand">
+                <div class="brand-title">АСУ ТП <span>/</span> АСУЭ <span>/</span> АСКУЭ</div>
+                <div class="brand-sub">ИП Петров Андрей Олегович</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#stages">Этапы работ</a></li>
+                    <li><a href="#stack">Оборудование и ПО</a></li>
+                    <li><a href="#about">О подходе</a></li>
+                    <li><a href="#experience">Опыт</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="header-contacts">
+                <a href="tel:+79000000000" class="header-phone">+7 (952) 758-82-37</a>
+                <a href="#contacts" class="btn btn-sm">Отправить ТЗ</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Первый экран -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="badge">Работа по всей России • Под ключ и субподряд</div>
+                <h1>Проектирование, разработка ПО и ПНР систем АСУ ТП, АСУЭ и АСКУЭ</h1>
+                <p class="lead">
+                    Полный цикл автоматизации объектов энергетики, промышленности и переработки: от предпроектных решений (ОТР) и рабочей документации до программирования ПЛК/SCADA и сдачи объекта в эксплуатацию.
+                </p>
+                <div class="hero-actions">
+                    <a href="#contacts" class="btn">Рассчитать стоимость по ТЗ</a>
+                    <a href="#stages" class="btn btn-outline">Состав работ</a>
+                </div>
+                <div class="hero-metrics">
+                    <div class="metric-item">
+                        <strong>От ОТР до ИД и ПНР</strong>
+                        <span>Все стадии в одних руках без разрыва ответственности</span>
+                    </div>
+                    <div class="metric-item">
+                        <strong>Прямой контакт</strong>
+                        <span>Общение напрямую с инженером без посредников</span>
+                    </div>
+                    <div class="metric-item">
+                        <strong>РФ и выезд на объект</strong>
+                        <span>Удалённая разработка + командировки на ПНР</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <h3>Форматы сотрудничества</h3>
+                <ul class="spec-list">
+                    <li><strong>Реализация «под ключ»:</strong> обследование, проектирование, разработка ПО, шеф-монтаж, ПНР и ввод в эксплуатацию.</li>
+                    <li><strong>Субподряд для интеграторов и монтажных организаций:</strong> закрытие отдельных стадий (РД, КД, верхний/нижний уровень ПО, выезд на пусконаладку).</li>
+                    <li><strong>Модернизация и импортозамещение:</strong> перевод систем западных вендоров на российские ПЛК и SCADA.</li>
+                    <li><strong>Официальный договор:</strong> работа по договору с ИП, прозрачная смета и поэтапная сдача работ.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Этапы работ -->
+    <section id="stages">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Полный цикл инжиниринга</span>
+                <h2>Закрытие всех этапов создания АСУ ТП, АСУЭ и АСКУЭ</h2>
+                <p>Комплексная реализация объектов, так и подключение на конкретный этап проекта.</p>
+            </div>
+
+            <div class="stages-grid">
+                <div class="card">
+                    <span class="stage-num">ЭТАП 01</span>
+                    <h3>Предпроектные работы (ОТР)</h3>
+                    <p>Обследование объекта, сбор исходных данных, формирование архитектуры системы, подбор оборудования и разработка основных технических решений.</p>
+                    <div class="tag-group">
+                        <span class="tech-tag">ОТР</span>
+                        <span class="tech-tag">ТЗ</span>
+                        <span class="tech-tag">Спецификации</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <span class="stage-num">ЭТАП 02</span>
+                    <h3>Проектная и рабочая документация</h3>
+                    <p>Разработка комплектов документации в строгом соответствии с ГОСТ 34.201 и ЕСКД для прохождения экспертизы и передачи в монтаж.</p>
+                    <div class="tag-group">
+                        <span class="tech-tag">ПД</span>
+                        <span class="tech-tag">РД</span>
+                        <span class="tech-tag">Схемы подключений</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <span class="stage-num">ЭТАП 03</span>
+                    <h3>Конструкторская документация</h3>
+                    <p>Проектирование шкафов автоматики, управления и телемеханики (ШУ, ША, ШУСПД, ШТМ): компоновка, кабельные журналы, таблицы соединений.</p>
+                    <div class="tag-group">
+                        <span class="tech-tag">КД</span>
+                        <span class="tech-tag">Шкафы АСУ</span>
+                        <span class="tech-tag">НКУ</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <span class="stage-num">ЭТАП 04</span>
+                    <h3>Разработка ПО (ПЛК и SCADA)</h3>
+                    <p>Программирование контроллеров, настройка опроса приборов учёта и РЗА, создание мнемосхем, архивов, отчётов и АРМ операторов и диспетчерских АРМ.</p>
+                    <div class="tag-group">
+                        <span class="tech-tag">ПЛК</span>
+                        <span class="tech-tag">SCADA</span>
+                        <span class="tech-tag">Modbus / МЭК 60870-5-104</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <span class="stage-num">ЭТАП 05</span>
+                    <h3>Пусконаладочные работы (ПНР)</h3>
+                    <p>Выезд на объект, проверка монтажа, параметрирование устройств, автономная и комплексная наладка АСУ.</p>
+                    <div class="tag-group">
+                        <span class="tech-tag">ПНР</span>
+                        <span class="tech-tag">Шеф-монтаж</span>
+                        <span class="tech-tag">Испытания</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <span class="stage-num">ЭТАП 06</span>
+                    <h3>Исполнительная документация и ввод</h3>
+                    <p>Актуализация чертежей по факту монтажа, подготовка руководств оператора, протоколов испытаний и сдача системы в промышленную эксплуатацию.</p>
+                    <div class="tag-group">
+                        <span class="tech-tag">ИД</span>
+                        <span class="tech-tag">ПМИ</span>
+                        <span class="tech-tag">Сдача объекта</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Оборудование, ПО и отрасли -->
+    <section id="stack" class="dark-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Компетенции и платформы</span>
+                <h2>Отрасли и технический стек</h2>
+                <p>Практический опыт работы как с отечественными программно-техническими комплексами (включая задачи импортозамещения), так и с зарубежным оборудованием.</p>
+            </div>
+
+            <div class="stack-layout">
+                <div class="stack-box">
+                    <h3>Контроллеры, УСПД и SCADA-системы</h3>
+                    <div class="vendor-grid">
+                        <div class="vendor-item">Регул (Regul) <span>ПЛК</span></div>
+                        <div class="vendor-item">ОВЕН <span>ПЛК / СПК / Модули</span></div>
+                        <div class="vendor-item">АБАК <span>ПЛК</span></div>
+                        <div class="vendor-item">Siemens <span>SIMATIC / WinCC</span></div>
+                        <div class="vendor-item">АРИС (Прософт) <span>УСПД / Контроллеры</span></div>
+                        <div class="vendor-item">Энергосервис <span>ЭНИП / ЭНКС / ЭНМВ</span></div>
+                        <div class="vendor-item">WirenBoard <span>Контроллеры</span></div>
+                        <div class="vendor-item">IntraSCADA <span>SCADA-система</span></div>
+                        <div class="vendor-item">ОИК Диспетчер <span>Телемеханика / АСУЭ</span></div>
+						<div class="vendor-item">Пирамида <span>АСКУЭ</span></div>
+                        <div class="vendor-item">SIMATIC WinCC <span>SCADA / HMI</span></div>
+                    </div>
+                    <div class="partner-highlight">
+                        <strong>Статус партнёра IntraSCADA:</strong> подтверждённая компетенция по проектированию и внедрению диспетчерских систем на базе российской кроссплатформенной SCADA.
+                    </div>
+                </div>
+
+                <div class="stack-box">
+                    <h3>Отраслевая специализация</h3>
+                    <ul class="spec-list" style="margin-top: 10px;">
+                        <li style="margin-bottom: 18px;">
+                            <strong style="color: #fff; display: block; margin-bottom: 4px;">Энергетика, АСУЭ и АСКУЭ</strong>
+                            Системы телемеханики и сбора передачи информации (ССПИ) на подстанциях и распределительных пунктах, технический и коммерческий учёт электроэнергии, интеграция устройств РЗА и многофункциональных измерителей.
+                        </li>
+                        <li style="margin-bottom: 18px;">
+                            <strong style="color: #fff; display: block; margin-bottom: 4px;">Промышленное производство</strong>
+                            Автоматизация технологического оборудования, компрессорных установок, насосных станций, систем вентиляции и инженерной инфраструктуры заводов.
+                        </li>
+                        <li>
+                            <strong style="color: #fff; display: block; margin-bottom: 4px;">Перерабатывающие предприятия</strong>
+                            Управление непрерывными и циклическими технологическими процессами очистных сооружений.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Почему выбирают нас / О подходе -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Преимущества работы напрямую</span>
+                <h2>Почему Заказчики работают со мной, а не с крупными интеграторами</h2>
+            </div>
+
+            <div class="about-grid">
+                <div class="adv-list">
+                    <div class="adv-item">
+                        <h4>1. Прямой диалог с исполнителем</h4>
+                        <p>Вы обсуждаете технические детали напрямую с инженером, который проектирует систему, разрабатывает ПО и выезжает на ПНР — без цепочки менеджеров по продажам и аккаунт-директоров.</p>
+                    </div>
+                    <div class="adv-item">
+                        <h4>2. Единая ответственность от ОТР до сдачи в эксплуатацию</h4>
+                        <p>Проектировщик, программист ПЛК и пусконаладчик — одно лицо. Исключены ситуации, когда наладчик на объекте перекладывает ошибки на отдел проектирования.</p>
+                    </div>
+                    <div class="adv-item">
+                        <h4>3. Адекватная стоимость без наценок на содержание штата</h4>
+                        <p>В смету закладывается реальный объём инженерных работ, а не аренда больших офисов, раздутый административный аппарат и субподрядные накрутки.</p>
+                    </div>
+                    <div class="adv-item">
+                        <h4>4. Гибкость и скорость принятия решений</h4>
+                        <p>Оперативное внесение корректировок в документацию и алгоритмы прямо в ходе монтажа и пусконаладки без долгих согласований.</p>
+                    </div>
+                </div>
+
+                <div class="profile-card">
+                    <h3>Петров Андрей Олегович</h3>
+                    <span class="profile-role">Инженер АСУ ТП / АСУЭ • Руководитель проектов</span>
+                    <p>Специализация на комплексном внедрении систем промышленной автоматизации и диспетчеризации. Практический опыт реализации крупных отраслевых проектов в энергетике и промышленности — от обследования площадок до успешного ввода объектов в эксплуатацию.</p>
+                    <p>Официальная работа индивидуальным предпринимателем по всей территории Российской Федерации. Готов оперативно изучить ваше ТЗ, предложить оптимальную архитектуру и подготовить прозрачный расчёт сроков и стоимости.</p>
+                    
+                    <div class="requisites">
+                        <div><strong>Статус:</strong> ИП Петров Андрей Олегович</div>
+                        <div><strong>ИНН:</strong> 213002279524</div>
+                        <div><strong>Город базирования:</strong> Чебоксары (работа по всей РФ)</div>
+                        <div><strong>Сертификация:</strong> Официальный партнёр IntraSCADA</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Опыт / Типовые задачи -->
+    <section id="experience" style="background-color: #f1f5f9; border-top: 1px solid #e2e8f0;">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Практический бэкграунд</span>
+                <h2>Типовые задачи из инженерного опыта</h2>
+                <p>Направления проектов, успешно реализованных в рамках профессиональной инженерной практики (в том числе при работе в составе проектно-инжиниринговых команд).</p>
+            </div>
+
+            <div class="cases-grid">
+                <div class="case-card">
+                    <div>
+                        <div class="case-sector">Энергетика / АСУЭ и ССПИ</div>
+                        <h4>Автоматизация и телемеханизация распределительных подстанций</h4>
+                        <p>Разработка ПД, РД и КД на шкафы АСУТП ПС и телемеханики, настройка сбора данных с устройств РЗА и счётчиков по МЭК 60870-5-104 (-101), МЭК-61850, Modbus и др., вывод параметров в диспетчерский комплекс и ПНР на объекте.</p>
+                    </div>
+                    <div class="tag-group">
+                        <span class="tech-tag">АРИС</span>
+                        <span class="tech-tag">Энергосервис</span>
+                        <span class="tech-tag">ОИК Диспетчер</span>
+                    </div>
+                </div>
+
+                <div class="case-card">
+                    <div>
+                        <div class="case-sector">Промышленность и переработка</div>
+                        <h4>АСУ ТП технологических участков и инженерных систем</h4>
+                        <p>Проектирование шкафов управления, написание логики ПЛК, создание операторских мнемосхем с ведением журналов аварий и трендов параметров, проведение ПНР и выпуск ИД.</p>
+                    </div>
+                    <div class="tag-group">
+                        <span class="tech-tag">Регул</span>
+                        <span class="tech-tag">ОВЕН</span>
+                        <span class="tech-tag">IntraSCADA</span>
+                    </div>
+                </div>
+
+                <div class="case-card">
+                    <div>
+                        <div class="case-sector">Модернизация / Импортозамещение</div>
+                        <h4>Перевод действующих установок на российские ПЛК и SCADA</h4>
+                        <p>Анализ существующих алгоритмов и схем подключения, адаптация проектной документации, перенос ПО на отечественные контроллеры и SCADA-платформы с минимизацией времени останова производства.</p>
+                    </div>
+                    <div class="tag-group">
+                        <span class="tech-tag">Siemens → Регул/АБАК</span>
+                        <span class="tech-tag">WinCC → IntraSCADA</span>
+                    </div>
+                </div>
+            </div>            
+        </div>
+    </section>
+
+    <!-- Контакты и форма -->
+    <section id="contacts" class="contact-section">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <span class="section-tag">Связаться напрямую</span>
+                    <h2>Обсудить проект или отправить ТЗ на расчёт</h2>
+                    <p>Пришлите техническое задание, опросный лист или просто опишите задачу своими словами. Свяжусь с вами, уточню технические нюансы и подготовлю оценку сроков и стоимости.</p>
+
+                    <div class="contact-methods">
+                        <div class="contact-row">
+                            <span>Телефон для прямой связи</span>
+                            <a href="tel:+79527588237">+7 (952) 758-82-37</a>
+                        </div>
+                        <div class="contact-row">
+                            <span>Электронная почта</span>
+                            <a href="mailto:petrovandrey90@yandex.ru">petrovandrey90@yandex.ru</a>
+                        </div>
+                        <div class="contact-row">
+                            <span>Город и география работы</span>
+                            <strong>г. Чебоксары • Выезд по всей России</strong>
+                        </div>
+                    </div>
+
+                    <div class="messengers">
+                        <a href="https://t.me/smarthome21" target="_blank" class="msg-btn msg-tg">Написать в Telegram</a>
+                        <a href="https://wa.me/79527588237" target="_blank" class="msg-btn msg-wa">Написать в WhatsApp</a>
+                    </div>
+                </div>
+
+                <div>
+                    <!-- Чтобы форма отправляла заявки на почту, замените action на вашу ссылку из Formspree -->
+                    <form action="https://formspree.io/f/mkjbygvq" method="POST">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Ваше имя / Должность *</label>
+                                <input type="text" id="name" name="name" class="form-control" placeholder="Иван Сергеевич, гл. энергетик" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Телефон или Telegram *</label>
+                                <input type="text" id="phone" name="phone" class="form-control" placeholder="+7 (___) ___-__-__" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">E-mail для ответа</label>
+                                <input type="email" id="email" name="email" class="form-control" placeholder="mail@company.ru">
+                            </div>
+                            <div class="form-group">
+                                <label for="stage">Интересующий формат</label>
+                                <select id="stage" name="stage" class="form-control">
+                                    <option value="Под ключ">Проект «под ключ» (от ОТР до ПНР)</option>
+                                    <option value="Проектирование">Проектирование (ОТР / ПД / РД / КД / ИД)</option>
+                                    <option value="Разработка ПО">Разработка ПО (ПЛК / SCADA / АСУЭ)</option>
+                                    <option value="ПНР">Пусконаладочные работы (ПНР)</option>
+                                    <option value="Субподряд">Субподряд / Консультация</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Описание задачи или ссылка на ТЗ (Яндекс.Диск / Облако)</label>
+                            <textarea id="message" name="message" class="form-control" placeholder="Кратко опишите объект, требуемые разделы, используемые ПЛК/SCADA или вставьте ссылку на папку с ТЗ..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn" style="width: 100%;">Отправить запрос на расчёт</button>
+                        <div class="form-hint">Нажимая кнопку, вы соглашаетесь на обработку контактных данных для связи по вашему обращению.</div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <strong style="color: #fff;">ИП Петров Андрей Олегович</strong><br>
+                Проектирование, разработка ПО и пусконаладка систем АСУ ТП, АСУЭ и АСКУЭ
+            </div>
+            <div style="text-align: right;">
+                ИНН 213002279524 • г. Чебоксары<br>
+                Работаем по всей Российской Федерации
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
